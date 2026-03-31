@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecVoc – Technische Fachbegriffe lernen & verwalten</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                            300: '#FDBA74',
+                            400: '#FB923C',
+                            500: '#F86E25',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                            800: '#9A3412',
+                            900: '#7C2D12',
+                        },
+                        dark: {
+                            700: '#2a2a2e',
+                            800: '#1e1e22',
+                            900: '#141418',
+                            950: '#0c0c0f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #F86E25, #FB923C, #FDBA74);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-glow {
+            background: radial-gradient(ellipse at 50% 0%, rgba(248, 110, 37, 0.15) 0%, transparent 60%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(248, 110, 37, 0.15);
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #1e1e22 0%, #2a2a2e 100%);
+            border: 2px dashed #3a3a3e;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .screenshot-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(248, 110, 37, 0.15), rgba(248, 110, 37, 0.05));
+            border: 1px solid rgba(248, 110, 37, 0.2);
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .usp-card {
+            background: linear-gradient(135deg, rgba(248, 110, 37, 0.08), rgba(248, 110, 37, 0.02));
+            border: 1px solid rgba(248, 110, 37, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-dark-950 text-gray-200 antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-dark-950/80 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-white">TecVoc</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm">
+                <a href="#features" class="text-gray-400 hover:text-white transition">Funktionen</a>
+                <a href="#verwaltung" class="text-gray-400 hover:text-white transition">Verwaltung</a>
+                <a href="#vorteile" class="text-gray-400 hover:text-white transition">Vorteile</a>
+                <a href="#zielgruppen" class="text-gray-400 hover:text-white transition">Zielgruppen</a>
+                <a href="https://tecvoc.tschuggmall.info" target="_blank" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-medium transition">
+                    Jetzt starten
+                </a>
+            </div>
+            <!-- Mobile menu button -->
+            <button id="mobileMenuBtn" class="md:hidden text-gray-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/5 bg-dark-950/95 nav-blur">
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#features" class="text-gray-400 hover:text-white transition py-2">Funktionen</a>
+                <a href="#verwaltung" class="text-gray-400 hover:text-white transition py-2">Verwaltung</a>
+                <a href="#vorteile" class="text-gray-400 hover:text-white transition py-2">Vorteile</a>
+                <a href="#zielgruppen" class="text-gray-400 hover:text-white transition py-2">Zielgruppen</a>
+                <a href="https://tecvoc.tschuggmall.info" target="_blank" class="px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-medium transition text-center">
+                    Jetzt starten
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center hero-glow pt-20">
+        <div class="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium mb-8">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    Mehrsprachig &middot; Deutsch &middot; English &middot; Italiano
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-black leading-tight mb-6">
+                    <span class="text-white">Technische</span><br>
+                    <span class="gradient-text">Fachbegriffe</span><br>
+                    <span class="text-white">meistern.</span>
+                </h1>
+                <p class="text-lg text-gray-400 max-w-lg mb-10 leading-relaxed">
+                    TecVoc ist die Plattform, mit der Ihre Lernenden technische Fachbegriffe in drei Sprachen lernen, trainieren und festigen. Effizient, interaktiv und jederzeit einsatzbereit.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://tecvoc.tschuggmall.info" target="_blank" class="px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-semibold text-lg transition shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30">
+                        Jetzt starten &rarr;
+                    </a>
+                    <a href="#features" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold text-lg transition border border-white/10">
+                        Mehr erfahren
+                    </a>
+                </div>
+            </div>
+            <div class="fade-in">
+                <div class="screenshot-placeholder shadow-2xl shadow-black/50" id="screenshot-hero">
+                    <img src="screenshots/landingpage.png" alt="TecVoc Lernmodus – Fachbegriffe in drei Sprachen" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Drei Lernmodi.<br><span class="gradient-text">Ein Ziel.</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Ob Nachschlagen, aktives Lernen oder Schreibkontrolle – TecVoc bietet den passenden Modus, um Fachbegriffe nachhaltig zu verinnerlichen.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Lernmodus -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-8 border border-white/5 fade-in">
+                    <div class="feature-icon mb-6">
+                        <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lernmodus</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Fachbegriffe in einer Tabellenansicht durchstöbern. Filtern Sie nach Kategorie, Typ und Niveau – mit ein- und ausblendbaren Sprachspalten.
+                    </p>
+                    <div class="screenshot-placeholder !min-h-[200px]" id="screenshot-lernmodus">
+                        <img src="screenshots/lernmodus.png" alt="TecVoc Lernmodus" />
+                    </div>
+                </div>
+
+                <!-- Quiz Modus -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-8 border border-white/5 fade-in">
+                    <div class="feature-icon mb-6">
+                        <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Quiz Modus</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Interaktive Lernkarten mit Zufalls- oder Reihenfolge-Modus. Echtzeit-Bewertung, Fortschrittsanzeige und detaillierte Ergebnisauswertung.
+                    </p>
+                    <div class="screenshot-placeholder !min-h-[200px]" id="screenshot-quiz">
+                        <img src="screenshots/quiz.png" alt="TecVoc Quiz Modus" />
+                    </div>
+                </div>
+
+                <!-- Schreibkontrolle -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-8 border border-white/5 fade-in">
+                    <div class="feature-icon mb-6">
+                        <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Schreibkontrolle</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Übersetzungen selbst eintippen und sofortiges Feedback erhalten. Ideal, um die korrekte Schreibweise technischer Begriffe zu festigen.
+                    </p>
+                    <div class="screenshot-placeholder !min-h-[200px]" id="screenshot-schreib">
+                        <img src="screenshots/schreibkontrolle.png" alt="TecVoc Schreibkontrolle" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verwaltung Section -->
+    <section id="verwaltung" class="py-32 bg-dark-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Alles im Griff.<br><span class="gradient-text">Einfach verwalten.</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Arbeitgeber und Ausbilder behalten die volle Kontrolle: Fachbegriffe pflegen, Lernende verwalten und Fachbereiche organisieren.
+                </p>
+            </div>
+
+            <!-- Wortverwaltung -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24 fade-in">
+                <div>
+                    <div class="feature-icon mb-6">
+                        <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Wortverwaltung</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Erstellen, bearbeiten und organisieren Sie Fachbegriffe in drei Sprachen. Mit Bildupload, Zuschnitt-Funktion und Kategorisierung nach Typ, Fachbereich und Schwierigkeitsniveau.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Dreisprachige Einträge (DE / EN / IT)
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Bildupload mit Zuschnitt
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Massenaktionen & Filter
+                        </li>
+                    </ul>
+                </div>
+                <div class="screenshot-placeholder shadow-2xl shadow-black/30" id="screenshot-wortverwaltung">
+                    <img src="screenshots/wortverwaltung.png" alt="TecVoc Wortverwaltung" />
+                </div>
+            </div>
+
+            <!-- Benutzerverwaltung -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center fade-in">
+                <div class="order-2 lg:order-1">
+                    <div class="screenshot-placeholder shadow-2xl shadow-black/30" id="screenshot-benutzerverwaltung">
+                        <img src="screenshots/benutzerverwaltung.png" alt="TecVoc Benutzerverwaltung" />
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="feature-icon mb-6">
+                        <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Benutzerverwaltung</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Verwalten Sie Lernende, Ausbilder und Administratoren. Weisen Sie Rollen und Fachbereiche zu, verfolgen Sie Aktivitäten und behalten Sie die Kontrolle über Zugriffsrechte.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Rollenbasiert (Admin, Ausbilder, Lernender)
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Fachbereiche zuweisen
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-brand-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                            Login-Tracking & Aktivitätsübersicht
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vorteile / USPs -->
+    <section id="vorteile" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Warum <span class="gradient-text">TecVoc</span>?</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Entwickelt für den Alltag in der Berufsbildung – durchdacht, modern und sofort einsatzbereit.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- USP 1 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Dreisprachig</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Deutsch, Englisch und Italienisch – alle Fachbegriffe in drei Sprachen gleichzeitig verfügbar.</p>
+                </div>
+
+                <!-- USP 2 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Rollenbasiert</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Arbeitgeber, Ausbilder und Lernende – jede Rolle sieht genau das, was sie braucht.</p>
+                </div>
+
+                <!-- USP 3 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Responsive</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Optimiert für Desktop, Tablet und Smartphone – lernen Sie überall und jederzeit.</p>
+                </div>
+
+                <!-- USP 4 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Fortschrittstracking</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Echtzeit-Auswertung im Quiz und bei der Schreibkontrolle mit detaillierten Ergebnissen.</p>
+                </div>
+
+                <!-- USP 5 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Bilder & Diagramme</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Laden Sie technische Bilder und Diagramme hoch, um Fachbegriffe visuell zu unterstützen.</p>
+                </div>
+
+                <!-- USP 6 -->
+                <div class="usp-card rounded-2xl p-8 fade-in">
+                    <div class="text-3xl mb-4">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Dark Mode</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Professionelles, augenschonendes Dark-Theme-Design – angenehm auch bei langen Lerneinheiten.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zielgruppen Section -->
+    <section id="zielgruppen" class="py-32 bg-dark-900/50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Für wen ist <span class="gradient-text">TecVoc</span>?</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    TecVoc wurde für alle Beteiligten in der beruflichen Aus- und Weiterbildung entwickelt.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Arbeitgeber -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-10 border border-white/5 text-center fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-600/10 flex items-center justify-center mb-6 border border-brand-500/20">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Arbeitgeber & Betriebe</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Stellen Sie sicher, dass Ihre Mitarbeitenden und Lernenden die Fachsprache Ihrer Branche beherrschen. Verwalten Sie Benutzer, Fachbereiche und Lerninhalte zentral.
+                    </p>
+                </div>
+
+                <!-- Ausbilder -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-10 border border-white/5 text-center fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-600/10 flex items-center justify-center mb-6 border border-brand-500/20">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ausbilder & Lehrpersonen</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Erstellen und pflegen Sie Fachvokabular mit Bildern und Beschreibungen. Verwalten Sie Ihre Lernenden und organisieren Sie Inhalte nach Fachbereichen.
+                    </p>
+                </div>
+
+                <!-- Lernende -->
+                <div class="card-hover bg-dark-800 rounded-2xl p-10 border border-white/5 text-center fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-brand-500/20 to-brand-600/10 flex items-center justify-center mb-6 border border-brand-500/20">
+                        <svg class="w-10 h-10 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Lernende & Auszubildende</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Lernen Sie technische Fachbegriffe interaktiv mit Quiz, Lernkarten und Schreibkontrolle. Verfolgen Sie Ihren Fortschritt und verbessern Sie sich kontinuierlich.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-32">
+        <div class="max-w-4xl mx-auto px-6 text-center fade-in">
+            <div class="bg-gradient-to-br from-dark-800 to-dark-900 rounded-3xl p-16 border border-white/5 relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-transparent"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Bereit loszulegen?</h2>
+                    <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
+                        Starten Sie jetzt mit TecVoc und bringen Sie die Fachsprache Ihrer Branche in den Griff.
+                    </p>
+                    <a href="https://tecvoc.tschuggmall.info" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-semibold text-lg transition shadow-lg shadow-brand-500/25 hover:shadow-brand-500/35">
+                        TecVoc starten
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <span class="text-sm text-gray-500">&copy; 2026 TecVoc. Alle Rechte vorbehalten.</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+                <a href="https://tecvoc.tschuggmall.info" target="_blank" class="hover:text-white transition">Zur App</a>
+                <span class="text-gray-700">|</span>
+                <span>Technische Fachbegriffe lernen & verwalten</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navbar active state on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-white');
+                link.classList.add('text-gray-400');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

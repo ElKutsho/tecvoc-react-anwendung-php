@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# ── API: route /api/* to the PHP backend ──
+RewriteRule ^api/(.*)$ api/index.php [QSA,L]
+
+# ── Static files: if file/dir exists, serve it directly (assets/img/, assets/css, etc.) ──
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# ── React SPA: everything else goes to index.html ──
+RewriteRule ^ index.html [L]

@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tecvoc-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js"],
+      "port": 5173,
+      "cwd": "tecvoc"
+    },
+    {
+      "name": "marketing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "require('http').createServer((q,r)=>{r.setHeader('Content-Type','text/html');require('fs').createReadStream('marketing/index.html').pipe(r)}).listen(3456)"],
+      "port": 3456
+    }
+  ]
+}

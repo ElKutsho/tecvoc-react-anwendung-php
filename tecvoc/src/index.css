@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* Accent Orange #f86e25 */
+  --color-accent-50: #fff7ed;
+  --color-accent-100: #ffedd5;
+  --color-accent-200: #fed7aa;
+  --color-accent-300: #fdba74;
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f86e25;
+  --color-accent-600: #e85d1a;
+  --color-accent-700: #c2410c;
+  --color-accent-800: #9a3412;
+  --color-accent-900: #7c2d12;
+
+  /* Dark surfaces */
+  --color-dark-950: #0a0a0b;
+  --color-dark-900: #111113;
+  --color-dark-800: #18181b;
+  --color-dark-700: #1e1e22;
+  --color-dark-600: #27272a;
+  --color-dark-500: #3f3f46;
+  --color-dark-400: #52525b;
+  --color-dark-300: #71717a;
+  --color-dark-200: #a1a1aa;
+  --color-dark-100: #d4d4d8;
+  --color-dark-50: #fafafa;
+
+  /* Primary = accent for compatibility */
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f86e25;
+  --color-primary-600: #e85d1a;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+
+  --color-success-50: #052e16;
+  --color-success-500: #22c55e;
+  --color-success-600: #16a34a;
+
+  --color-danger-50: #350a0a;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+
+  --color-warning-50: #351c00;
+  --color-warning-500: #f59e0b;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #18181b; }
+::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #52525b; }
+
+::selection {
+  background: rgba(248, 110, 37, 0.3);
+  color: white;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0a0a0b;
+  color: #d4d4d8;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.4s ease-out; }
+
+.accent-glow {
+  box-shadow: 0 0 20px rgba(248, 110, 37, 0.15), 0 0 60px rgba(248, 110, 37, 0.05);
+}
+.accent-glow-strong {
+  box-shadow: 0 0 30px rgba(248, 110, 37, 0.25), 0 0 80px rgba(248, 110, 37, 0.1);
+}
+.login-logo {
+  margin-bottom: 100px;
+}

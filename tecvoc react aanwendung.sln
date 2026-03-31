@@ -1,0 +1,29 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TecVocApi", "TecVocApi", "{56B46313-0B4C-AE5B-4A66-9084D0152E88}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TecVoc.Api", "TecVocApi\TecVoc.Api.csproj", "{42F3FC5B-1684-FE38-82E0-897B04DA56CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{42F3FC5B-1684-FE38-82E0-897B04DA56CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42F3FC5B-1684-FE38-82E0-897B04DA56CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42F3FC5B-1684-FE38-82E0-897B04DA56CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42F3FC5B-1684-FE38-82E0-897B04DA56CA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{42F3FC5B-1684-FE38-82E0-897B04DA56CA} = {56B46313-0B4C-AE5B-4A66-9084D0152E88}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3E9D7137-A049-4DFF-A00E-9DF43527759E}
+	EndGlobalSection
+EndGlobal
